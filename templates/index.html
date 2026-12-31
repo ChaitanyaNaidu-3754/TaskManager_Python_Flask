@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Taskboard | Task manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header class="header"><div class="header-inner"><span class="brand"><span class="mark" aria-hidden="true">✓</span> Taskboard</span><a href="/tasks" target="_blank" rel="noopener">View API ↗</a></div></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">WORKSPACE</p><h1>My tasks</h1><p class="muted">Plan your work and keep track of what gets done.</p></div><button id="refresh" class="secondary" type="button">↻ Refresh</button></section>
+  <section class="stats" aria-label="Task statistics">
+    <div class="stat"><span>Total tasks</span><strong id="total">—</strong></div>
+    <div class="stat"><span><i class="dot pending"></i> Pending</span><strong id="pending">—</strong></div>
+    <div class="stat"><span><i class="dot in_progress"></i> In progress</span><strong id="in_progress">—</strong></div>
+    <div class="stat"><span><i class="dot completed"></i> Completed</span><strong id="completed">—</strong></div>
+  </section>
+  <section class="panel" aria-labelledby="create-heading">
+    <h2 id="create-heading">Create a task</h2>
+    <form id="create-form">
+      <label for="title">Task title</label>
+      <div class="form-row"><input id="title" name="title" placeholder="e.g. Review project requirements" maxlength="200" required autocomplete="off"><button id="create-button" type="submit">+ Add task</button></div>
+      <small>Up to 200 characters. New tasks start as pending.</small>
+    </form>
+  </section>
+  <section class="panel list-panel" aria-labelledby="tasks-heading">
+    <div class="list-heading"><h2 id="tasks-heading">All tasks <span id="count" class="count"></span></h2><label class="sr-only" for="search">Search tasks</label><input type="search" id="search" placeholder="Search tasks"></div>
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+      <button type="button" data-filter="in_progress" aria-pressed="false">In progress</button>
+      <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+    </div>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <div id="table-wrap" class="table-wrap">
+      <table><thead><tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="task-list"></tbody></table>
+    </div>
+    <div id="empty" class="empty"><div aria-hidden="true" class="empty-icon">✓</div><h3 id="empty-title">Loading tasks…</h3><p id="empty-description"></p></div>
+  </section>
+  <footer>Taskboard · Flask REST API + SQLite</footer>
+</main>
+</body>
+</html>
